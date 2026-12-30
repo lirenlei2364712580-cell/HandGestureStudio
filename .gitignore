@@ -1,0 +1,97 @@
+# =============================================================================
+# Git 忽略规则
+# 原则：忽略"可再生成的内容"（虚拟环境、缓存、日志、自训练模型产物、数据集），
+#       保留目录结构与说明文件（.gitkeep）。
+# =============================================================================
+
+# ------------------------------ Python ------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ------------------------------ 虚拟环境 ------------------------------
+.venv/
+venv/
+env/
+ENV/
+.virtualenv/
+*.egg
+
+# ------------------------------ 本地工具/IDE ------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------ 本地缓存与临时文件 ------------------------------
+.cache/
+*.tmp
+*.temp
+*.log.tmp
+~$*
+
+# ------------------------------ 日志 ------------------------------
+# 运行日志：保留 logs/.gitkeep，忽略具体日志文件
+logs/*.log
+logs/*.log.*
+logs/session_*.log
+logs/*.json
+
+# ------------------------------ 数据集 ------------------------------
+# 原始图像与关键点数据体积大、且与采集者隐私相关，不纳入版本控制。
+# 目录结构通过 .gitkeep 保留。
+data/raw/**/*
+!data/raw/.gitkeep
+!data/raw/**/.gitkeep
+data/landmarks/*.jsonl
+data/landmarks/*.bak
+data/processed/*.npy
+data/processed/*.npz
+data/processed/*.json
+!data/processed/.gitkeep
+
+# ------------------------------ 模型 ------------------------------
+# 手部检测模型（可从官方地址重新下载）
+models/mediapipe/*.task
+models/mediapipe/*.tflite
+models/mediapipe/*.part
+# 训练产物：体积较大且可复现
+models/trained/*.joblib
+models/trained/*.meta.json
+models/trained/*.pkl
+!models/trained/.gitkeep
+!models/mediapipe/.gitkeep
+
+# ------------------------------ 临时/测试产物 ------------------------------
+_tmp_*
+*.orig
+*.rej
+
+# 下列三个文件是演示所需的固定模型
+!models/mediapipe/hand_landmarker.task
+!models/trained/gesture_model.joblib
+!models/trained/gesture_model.meta.json
+.env
+.env.*
+runtime/
+*.zip
+*.exe

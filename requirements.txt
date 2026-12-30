@@ -1,0 +1,55 @@
+﻿# =============================================================================
+# 项目依赖清单
+# -----------------------------------------------------------------------------
+# 环境：Windows 11 + Python 3.13.12
+#
+# 安装：
+#     python -m venv .venv
+#     .venv\Scripts\activate
+#     pip install -r requirements.txt
+#
+# 版本策略：全部锁定为**实测通过**的版本，保证复现性。
+# 若需在其它环境安装，可放宽为 >= 约束，但媒体库/OpenCV 的大版本跳跃可能
+# 带来 API 变化（例如 mediapipe 1.x 移除了旧的 solutions 接口），见 docs/01_技术方案.md。
+# =============================================================================
+
+# ---- 数值计算 ----
+numpy==2.5.5
+
+# ---- 图像处理与摄像头 ----
+# 使用 contrib 版本：mediapipe 依赖 opencv-contrib-python，
+# 两者同时安装会互相覆盖 cv2 目录，因此只保留 contrib 版本。
+#
+# 版本选择：曾用 5.1.0.95（PyPI 上的 5.1 系列是预览版），后改回 4.14.0.94 稳定版。
+# 5.1.0.95 下本机摄像头在 DSHOW/MSMF 后端均报
+# "backend is generally available but can't be used to capture by index"，
+# 4.14 稳定、API 完全兼容本项目用到的部分（VideoCapture/VideoWriter/imshow）。
+opencv-contrib-python==4.14.0.94
+Pillow==13.0.0
+
+# ---- 手部检测 ----
+# 注意：1.x 已移除 mediapipe.solutions，本项目的检测器实现使用 Tasks API
+# （hand_landmarker.task 模型放在 models/mediapipe/ 下）
+mediapipe==1.2.3
+
+# ---- 机器学习 ----
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+
+# ---- 配置 ----
+PyYAML==6.0.4
+
+# -----------------------------------------------------------------------------
+# 可选依赖：真正操作系统键鼠（音量、播放、截图等交互动作）
+# 未安装时程序仍可运行，交互动作自动降级为"只记录日志"。
+# -----------------------------------------------------------------------------
+pyautogui==0.9.54
+
+# -----------------------------------------------------------------------------
+# 以下为 mediapipe / scikit-learn 的传递依赖，一般无需手动安装，
+# 在此列出便于离线部署时核对：
+#   absl-py, certifi, cffi, cloudpickle, contourpy, cycler, flatbuffers,
+#   fonttools, kiwisolver, matplotlib, narwhals, packaging, pillow,
+#   pycparser, pyparsing, python-dateutil, sounddevice, threadpoolctl, tzdata
+# -----------------------------------------------------------------------------
